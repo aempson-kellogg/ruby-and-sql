@@ -15,8 +15,22 @@ Company.destroy_all
 # 1b. check out the model file
 
 # 2. insert new rows in companies table
+new_company = Company.new
+p new_company
+new_company["name"] = "Apple"
+new_company["city"] = "Cupertino"
+new_company["state"] = "CA"
+new_company["url"] = "https://www.apple.com"
+p new_company
+new_company.save
+p new_company
+
+puts "Companies: #{Company.all.count}"
+
 
 # 3. query companies table to find all row with California company
+cali_companies = Company.where({ "state" => "CA" })
+p cali_companies
 
 # 4. query companies table to find single row for Apple
 

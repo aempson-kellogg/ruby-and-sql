@@ -10,7 +10,15 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_05_013806) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_05_013949) do
+  create_table "activities", force: :cascade do |t|
+    t.integer "contact_id"
+    t.datetime "created_at", null: false
+    t.string "note"
+    t.integer "salesperson_id"
+    t.datetime "updated_at", null: false
+  end
+
   create_table "companies", force: :cascade do |t|
     t.string "city"
     t.datetime "created_at", null: false
